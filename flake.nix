@@ -12,7 +12,7 @@
       packages = forAllSystems (pkgs: rec {
         setup-silver-zsh = pkgs.stdenv.mkDerivation {
           pname = "setup-silver-zsh";
-          version = "0-unstable-${self.shortRev or self.dirtyShortRev or "dirty"}";
+          version = "1.0.0-unstable-${self.shortRev or self.dirtyShortRev or "dirty"}";
           src = ./.;
           dontBuild = true;
           installPhase = ''

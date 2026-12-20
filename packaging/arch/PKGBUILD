@@ -1,5 +1,5 @@
 pkgname=silver-zsh
-pkgver=1.0
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="Preconfigured ZSH setup with Powerlevel10k and optional Better-RunCommand"
 arch=('any')
@@ -13,11 +13,18 @@ optdepends=(
   'curl: used in weather function'
 )
 install=silver-zsh.install
-source=(
-  'setup-silver-zsh'
-)
+makedepends=('git')
+source=("git+$url.git")
 sha256sums=('SKIP')
 
+pkgver() {
+  cd Silver-ZSH
+  # The version is the last v* tag, plus .r<commits>.<hash> when there are commits after it.
+  git describe --long --tags --abbrev=7 --match 'v[0-9]*' |
+    sed -E 's/^v//; s/-([0-9]+)-g([0-9a-f]+)$/.r\1.\2/; s/\.r0\.[0-9a-f]+$//; s/-//g'
+}
+
 package() {
+  cd Silver-ZSH
   install -Dm755 setup-silver-zsh "$pkgdir/usr/bin/setup-silver-zsh"
 }
